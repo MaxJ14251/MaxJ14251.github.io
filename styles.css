@@ -36,6 +36,8 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .5em; }
 .skip-link:focus { top: 12px; text-decoration: none; }
 :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
 main:focus { outline: none; }
+/* Anchor jumps land below the sticky header */
+section[id], main[id] { scroll-margin-top: 72px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -57,6 +59,22 @@ main:focus { outline: none; }
 .nav nav a { color: var(--muted); font-size: 15px; }
 .nav nav a:hover { color: var(--text); text-decoration: none; }
 .nav .nav-cta { color: var(--text); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; }
+/* 44 px touch targets at every width (tablets often sit at desktop widths) */
+.brand, .nav nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.nav nav a { min-width: 44px; justify-content: center; }
+.nav .nav-cta { padding: 0 16px; }
+.btn.small { min-height: 44px; display: inline-flex; align-items: center; }
+.menu-toggle { display: none; }
+.menu-icon, .menu-icon::before, .menu-icon::after {
+  display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; position: relative;
+  transition: transform .2s, background .2s;
+}
+.menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+.menu-icon::before { top: -5px; }
+.menu-icon::after { top: 5px; }
+.nav.open .menu-icon { background: transparent; }
+.nav.open .menu-icon::before { transform: translateY(5px) rotate(45deg); }
+.nav.open .menu-icon::after { transform: translateY(-5px) rotate(-45deg); }
 
 main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
@@ -154,7 +172,27 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .cols, .about-grid, .two { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
-  .nav nav a:not(.nav-cta) { display: none; }
+  /* No JavaScript: links stay visible and wrap under the name */
+  .nav { flex-wrap: wrap; row-gap: 6px; }
+  .nav nav { flex-wrap: wrap; gap: 0 18px; }
+
+  /* With JavaScript: a Menu button opens the links as a panel */
+  .js .menu-toggle {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+    padding: 0 16px; border-radius: 999px; border: 1px solid var(--border);
+    background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .js .nav nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 8px 24px 16px; background: var(--bg); border-bottom: 1px solid var(--border);
+    box-shadow: 0 24px 40px -12px rgba(0, 0, 0, .7);
+  }
+  .js .nav.open nav { display: flex; }
+  .js .nav nav a { min-height: 48px; font-size: 17px; color: var(--text); border-bottom: 1px solid var(--border); }
+  .js .nav nav a:last-child { border-bottom: 0; }
+  .js .nav .nav-cta { border: 0; border-radius: 0; padding: 0; }
+
   .hero { padding: 70px 0 50px; }
   .project-head { flex-direction: column; }
 }
