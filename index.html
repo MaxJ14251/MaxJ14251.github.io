@@ -40,7 +40,7 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Santa Monica", "addressRegion": "CA", "addressCountry": "US" }
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
   <script>document.documentElement.classList.add("js")</script>
   <script src="site.js?v=1" defer></script>
 </head>
@@ -84,18 +84,26 @@
             <p class="tag">Open source · Python · 2023 – present</p>
             <h3>Agentic Job Search Assistant</h3>
           </div>
-          <a class="btn small" href="https://github.com/MaxJ14251/jobsearch-assistant" target="_blank" rel="noopener">View repo<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in new tab)</span></a>
+          <div class="project-links">
+            <a class="btn small primary" href="projects/jobsearch-assistant.html">Read the case study</a>
+            <a class="btn small" href="https://github.com/MaxJ14251/jobsearch-assistant" target="_blank" rel="noopener">View repo<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in new tab)</span></a>
+          </div>
         </div>
+        <dl class="project-meta">
+          <div><dt>Role</dt><dd>Sole designer and developer</dd></div>
+          <div><dt>Stack</dt><dd>Python, FastAPI, SQLite, LLM APIs</dd></div>
+          <div><dt>Status</dt><dd>Public, in daily use</dd></div>
+        </dl>
         <p>
-          Pulls listings from 50 employer career systems plus job-site and federal APIs, filters thousands
+          Pulls listings from 73 employer job boards across the US and Canada plus job-site and federal APIs, filters thousands
           of postings down to a reviewable shortlist, pulls out the disqualifying facts buried in the job
           description, and leaves the final call on every application to the person.
         </p>
 
         <div class="stats">
-          <div><strong>2,100+</strong><span>automated tests</span></div>
+          <div><strong>2,400+</strong><span>automated tests</span></div>
           <div><strong>9,725</strong><span>postings filtered in one run</span></div>
-          <div><strong>37</strong><span>design decision records</span></div>
+          <div><strong>40</strong><span>design decision records</span></div>
           <div><strong>US + CA</strong><span>country coverage</span></div>
         </div>
 
@@ -117,7 +125,7 @@
             </ul>
           </div>
         </div>
-        <p class="stack">Python · Claude API · FastAPI · SQLite · GitHub Actions · Docker · Browser extension (JS)</p>
+        <p class="stack">Python · FastAPI · SQLite · NVIDIA NIM / OpenAI-compatible APIs · GitHub Actions · Docker · Browser extension (JS) · built with Claude Code agents</p>
       </article>
 
       <article class="project">
@@ -127,11 +135,62 @@
             <h3>NerdClip</h3>
           </div>
         </div>
+        <dl class="project-meta">
+          <div><dt>Role</dt><dd>Sole developer</dd></div>
+          <div><dt>Stack</dt><dd>Python, Claude, Gemini, cloud</dd></div>
+          <div><dt>Status</dt><dd>Working end to end, in testing</dd></div>
+        </dl>
         <p>
           An app for content creators and social media influencers that turns long streams, podcasts and
           gaming sessions into ready-to-post clips. Claude and Gemini find the highlight moments in the raw
           video, and NerdClip cuts them into captioned short-form clips. It works end to end and is in testing now.
         </p>
+        <figure class="nc-flow">
+          <svg class="flow-wide" viewBox="0 0 880 120" role="img" aria-labelledby="nc-title">
+            <title id="nc-title">How NerdClip works: a long video goes in, Claude and Gemini find the highlights, NerdClip cuts and captions them, and short clips come out ready to post.</title>
+            <defs><marker id="nc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8ff"/></marker></defs>
+            <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
+              <rect x="4" y="14" width="190" height="92" rx="12" fill="#0b0d12" stroke="#232a3a"/>
+              <text x="99" y="50" fill="#8ef0c6" font-size="14" letter-spacing="1.2">1 · UPLOAD</text>
+              <text x="99" y="78" fill="#e8ebf2" font-size="16">Stream, podcast, game</text>
+              <rect x="232" y="14" width="190" height="92" rx="12" fill="#0b0d12" stroke="#2f4670"/>
+              <text x="327" y="50" fill="#6ea8ff" font-size="14" letter-spacing="1.2">2 · FIND</text>
+              <text x="327" y="78" fill="#e8ebf2" font-size="16">Claude + Gemini pick</text>
+              <text x="327" y="97" fill="#e8ebf2" font-size="16">the highlights</text>
+              <rect x="460" y="14" width="190" height="92" rx="12" fill="#0b0d12" stroke="#232a3a"/>
+              <text x="555" y="50" fill="#8ef0c6" font-size="14" letter-spacing="1.2">3 · CUT</text>
+              <text x="555" y="78" fill="#e8ebf2" font-size="16">Trimmed and captioned</text>
+              <rect x="688" y="14" width="188" height="92" rx="12" fill="#16241f" stroke="#2f6b55"/>
+              <text x="782" y="50" fill="#8ef0c6" font-size="14" letter-spacing="1.2">4 · POST</text>
+              <text x="782" y="78" fill="#e8ebf2" font-size="16">Short-form clips</text>
+              <g stroke="#6ea8ff" stroke-width="2.5" fill="none" marker-end="url(#nc-arr)">
+                <path d="M196 60H228"/><path d="M424 60H456"/><path d="M652 60H684"/>
+              </g>
+            </g>
+          </svg>
+          <svg class="flow-narrow" viewBox="0 0 300 430" role="img" aria-labelledby="nc-title-n">
+            <title id="nc-title-n">How NerdClip works: a long video goes in, Claude and Gemini find the highlights, NerdClip cuts and captions them, and short clips come out ready to post.</title>
+            <defs><marker id="nc-arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8ff"/></marker></defs>
+            <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
+              <rect x="4" y="4" width="292" height="80" rx="12" fill="#0b0d12" stroke="#232a3a"/>
+              <text x="150" y="36" fill="#8ef0c6" font-size="14" letter-spacing="1.2">1 · UPLOAD</text>
+              <text x="150" y="62" fill="#e8ebf2" font-size="17">Stream, podcast, game</text>
+              <rect x="4" y="118" width="292" height="80" rx="12" fill="#0b0d12" stroke="#2f4670"/>
+              <text x="150" y="150" fill="#6ea8ff" font-size="14" letter-spacing="1.2">2 · FIND</text>
+              <text x="150" y="176" fill="#e8ebf2" font-size="17">Claude + Gemini pick highlights</text>
+              <rect x="4" y="232" width="292" height="80" rx="12" fill="#0b0d12" stroke="#232a3a"/>
+              <text x="150" y="264" fill="#8ef0c6" font-size="14" letter-spacing="1.2">3 · CUT</text>
+              <text x="150" y="290" fill="#e8ebf2" font-size="17">Trimmed and captioned</text>
+              <rect x="4" y="346" width="292" height="80" rx="12" fill="#16241f" stroke="#2f6b55"/>
+              <text x="150" y="378" fill="#8ef0c6" font-size="14" letter-spacing="1.2">4 · POST</text>
+              <text x="150" y="404" fill="#e8ebf2" font-size="17">Short-form clips</text>
+              <g stroke="#6ea8ff" stroke-width="2.5" fill="none" marker-end="url(#nc-arr-n)">
+                <path d="M150 86V114"/><path d="M150 200V228"/><path d="M150 314V342"/>
+              </g>
+            </g>
+          </svg>
+        </figure>
+        <!-- NERDCLIP DEMO: owner to add video or GIF -->
         <p class="stack">Python · Claude · Gemini · Video processing</p>
       </article>
     </section>

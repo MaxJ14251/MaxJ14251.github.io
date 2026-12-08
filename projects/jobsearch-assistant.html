@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Job Search Assistant: case study — Max Jachelski</title>
+  <meta name="description" content="How an open-source job-search assistant filters thousands of postings for free, lets a model read only the survivors, and blocks any claim the candidate's own profile can't back.">
+  <link rel="canonical" href="https://maxj14251.github.io/projects/jobsearch-assistant.html">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://maxj14251.github.io/projects/jobsearch-assistant.html">
+  <meta property="og:site_name" content="Max Jachelski">
+  <meta property="og:title" content="Agentic Job Search Assistant: case study">
+  <meta property="og:description" content="Free filtering first, a model only where judgment earns its cost, and a guard that blocks invented claims.">
+  <meta property="og:image" content="https://maxj14251.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://maxj14251.github.io/og-image.png">
+
+  <link rel="stylesheet" href="../styles.css?v=10">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="../site.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="../">Max Jachelski</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>
+      <span class="menu-icon" aria-hidden="true"></span>Menu
+    </button>
+    <nav id="site-nav" aria-label="Primary">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../#experience">Experience</a>
+      <a href="../#contact" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1" class="case">
+    <section class="case-hero" id="top">
+      <p class="crumb"><a href="../#work">← All work</a></p>
+      <p class="eyebrow">Case study · Open source · Python</p>
+      <h1>Agentic Job Search Assistant</h1>
+      <p class="lede">
+        A job-search tool that reads thousands of postings for free, sends only the survivors to a
+        language model, and won't let that model write a single claim the candidate can't back up.
+        A person approves every application.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/MaxJ14251/jobsearch-assistant" target="_blank" rel="noopener">View the repo<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in new tab)</span></a>
+        <a class="btn" href="https://github.com/MaxJ14251/jobsearch-assistant/tree/main/docs/decisions" target="_blank" rel="noopener">Read the decision records<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in new tab)</span></a>
+      </div>
+      <dl class="meta-row">
+        <div><dt>Role</dt><dd>Sole designer and developer</dd></div>
+        <div><dt>Stack</dt><dd>Python, SQLite, FastAPI, OpenAI-compatible LLM APIs, JS extension, GitHub Actions, Docker</dd></div>
+        <div><dt>Status</dt><dd>Public and in daily use; US and Canada</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-section" id="problem">
+      <h2>The problem</h2>
+      <p>
+        Job boards are built for volume. One discovery run pulled <strong>9,725 postings</strong>,
+        and the facts that rule a job out are usually buried in the prose: a required degree, a
+        security clearance, years of experience, a pay range below what you can accept.
+      </p>
+      <p>
+        The obvious fix, asking a language model to read everything and write the applications, fails
+        in two ways. It's slow and expensive at that volume. And left alone, a model will confidently
+        invent experience the candidate doesn't have.
+      </p>
+    </section>
+
+    <section class="case-section" id="how">
+      <h2>How it works</h2>
+      <p>Six stages. The cheap, auditable ones run first, and a model only sees what's left.</p>
+
+      <figure class="flow">
+        <svg class="flow-wide" viewBox="0 0 1000 300" role="img" aria-labelledby="flow-title flow-desc">
+          <title id="flow-title">The pipeline, in six stages</title>
+          <desc id="flow-desc">Discover postings from employer boards and public job APIs; filter and score them with free rules; let a model read only the survivors; review a shortlist; tailor documents with a fabrication guard; a person approves and presses Submit.</desc>
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8ff"/></marker>
+          </defs>
+          <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
+            <g>
+              <rect x="10" y="20" width="300" height="110" rx="14" fill="#131722" stroke="#232a3a"/>
+              <text x="160" y="58" fill="#8ef0c6" font-size="15" letter-spacing="1.5">1 · DISCOVER</text>
+              <text x="160" y="86" fill="#e8ebf2" font-size="17">73 employer boards, RSS,</text>
+              <text x="160" y="108" fill="#e8ebf2" font-size="17">The Muse and USAJOBS</text>
+            </g>
+            <g>
+              <rect x="350" y="20" width="300" height="110" rx="14" fill="#131722" stroke="#232a3a"/>
+              <text x="500" y="58" fill="#8ef0c6" font-size="15" letter-spacing="1.5">2 · FILTER AND SCORE</text>
+              <text x="500" y="86" fill="#e8ebf2" font-size="17">Free, explained rules:</text>
+              <text x="500" y="108" fill="#e8ebf2" font-size="17">~6,900 listings to ~500</text>
+            </g>
+            <g>
+              <rect x="690" y="20" width="300" height="110" rx="14" fill="#131722" stroke="#2f4670"/>
+              <text x="840" y="58" fill="#6ea8ff" font-size="15" letter-spacing="1.5">3 · MODEL READS</text>
+              <text x="840" y="86" fill="#e8ebf2" font-size="17">Degree, clearance, real stack,</text>
+              <text x="840" y="108" fill="#e8ebf2" font-size="17">survivors only</text>
+            </g>
+            <g>
+              <rect x="690" y="170" width="300" height="110" rx="14" fill="#131722" stroke="#232a3a"/>
+              <text x="840" y="208" fill="#8ef0c6" font-size="15" letter-spacing="1.5">4 · REVIEW</text>
+              <text x="840" y="236" fill="#e8ebf2" font-size="17">Shortlist with a reason</text>
+              <text x="840" y="258" fill="#e8ebf2" font-size="17">for every point</text>
+            </g>
+            <g>
+              <rect x="350" y="170" width="300" height="110" rx="14" fill="#131722" stroke="#2f4670"/>
+              <text x="500" y="208" fill="#6ea8ff" font-size="15" letter-spacing="1.5">5 · TAILOR</text>
+              <text x="500" y="236" fill="#e8ebf2" font-size="17">Resume and cover letter,</text>
+              <text x="500" y="258" fill="#e8ebf2" font-size="17">checked by a fabrication guard</text>
+            </g>
+            <g>
+              <rect x="10" y="170" width="300" height="110" rx="14" fill="#16241f" stroke="#2f6b55"/>
+              <text x="160" y="208" fill="#8ef0c6" font-size="15" letter-spacing="1.5">6 · A PERSON DECIDES</text>
+              <text x="160" y="236" fill="#e8ebf2" font-size="17">Approve; the extension fills</text>
+              <text x="160" y="258" fill="#e8ebf2" font-size="17">the form, you press Submit</text>
+            </g>
+            <g stroke="#6ea8ff" stroke-width="2.5" fill="none" marker-end="url(#arr)">
+              <path d="M312 75H346"/><path d="M652 75H686"/>
+              <path d="M840 132V166"/>
+              <path d="M688 225H654"/><path d="M348 225H314"/>
+            </g>
+          </g>
+        </svg>
+        <svg class="flow-narrow" viewBox="0 0 340 700" role="img" aria-labelledby="flow-title-n flow-desc-n">
+          <title id="flow-title-n">The pipeline, in six stages</title>
+          <desc id="flow-desc-n">Discover postings from employer boards and public job APIs; filter and score them with free rules; let a model read only the survivors; review a shortlist; tailor documents with a fabrication guard; a person approves and presses Submit.</desc>
+          <defs>
+            <marker id="arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8ff"/></marker>
+          </defs>
+          <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
+            <g><rect x="10" y="5" width="320" height="90" rx="14" fill="#131722" stroke="#232a3a"/>
+              <text x="170" y="37" fill="#8ef0c6" font-size="15" letter-spacing="1.5">1 · DISCOVER</text>
+              <text x="170" y="64" fill="#e8ebf2" font-size="17">73 employer boards and APIs</text></g>
+            <g><rect x="10" y="125" width="320" height="90" rx="14" fill="#131722" stroke="#232a3a"/>
+              <text x="170" y="157" fill="#8ef0c6" font-size="15" letter-spacing="1.5">2 · FILTER AND SCORE</text>
+              <text x="170" y="184" fill="#e8ebf2" font-size="17">Free rules: ~6,900 to ~500</text></g>
+            <g><rect x="10" y="245" width="320" height="90" rx="14" fill="#131722" stroke="#2f4670"/>
+              <text x="170" y="277" fill="#6ea8ff" font-size="15" letter-spacing="1.5">3 · MODEL READS</text>
+              <text x="170" y="304" fill="#e8ebf2" font-size="17">Survivors only</text></g>
+            <g><rect x="10" y="365" width="320" height="90" rx="14" fill="#131722" stroke="#232a3a"/>
+              <text x="170" y="397" fill="#8ef0c6" font-size="15" letter-spacing="1.5">4 · REVIEW</text>
+              <text x="170" y="424" fill="#e8ebf2" font-size="17">A reason for every point</text></g>
+            <g><rect x="10" y="485" width="320" height="90" rx="14" fill="#131722" stroke="#2f4670"/>
+              <text x="170" y="517" fill="#6ea8ff" font-size="15" letter-spacing="1.5">5 · TAILOR</text>
+              <text x="170" y="544" fill="#e8ebf2" font-size="17">Fabrication guard checks it</text></g>
+            <g><rect x="10" y="605" width="320" height="90" rx="14" fill="#16241f" stroke="#2f6b55"/>
+              <text x="170" y="637" fill="#8ef0c6" font-size="15" letter-spacing="1.5">6 · A PERSON DECIDES</text>
+              <text x="170" y="664" fill="#e8ebf2" font-size="17">You press Submit</text></g>
+            <g stroke="#6ea8ff" stroke-width="2.5" fill="none" marker-end="url(#arr-n)">
+              <path d="M170 97V121"/><path d="M170 217V241"/><path d="M170 337V361"/><path d="M170 457V481"/><path d="M170 577V601"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption>Blue stages call a language model. Every other stage is free, deterministic code.</figcaption>
+      </figure>
+
+      <div class="stage-notes">
+        <div>
+          <h3>Discover</h3>
+          <p>Reads the public JSON each employer's own careers page already calls: Greenhouse, Lever, Ashby, Workday and others. That's 51 boards in the US and 22 in Canada, plus RSS, The Muse and USAJOBS. No logins, no scraping, a delay between requests.</p>
+        </div>
+        <div>
+          <h3>Filter and score, without a model</h3>
+          <p>A transparent weighted score: title 45%, location 25%, keywords 20%, seniority 10% make up fit, and stated pay the rest. Every point is stored with a reason you can read. Hard rules reject a title above your level, a non-US location or pay below your floor.</p>
+        </div>
+        <div>
+          <h3>A model only where it earns its cost</h3>
+          <p>On 50 real postings, the model cost about 1,300 tokens and 2.3 seconds each. Running it over all 6,900 would be about 9M tokens. Over the ~500 survivors it costs about 14× less, and it finds what rules can't: 29 of the 50 required a degree, and 4 required a clearance named nowhere in the title.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" id="honest">
+      <h2>Keeping AI output honest</h2>
+      <div class="cols">
+        <div>
+          <h3 class="h4">The fabrication guard</h3>
+          <p>
+            Every bullet the model writes must trace back to a bullet in the candidate's own profile,
+            keep at least 45% of that bullet's meaningful words, and contain nothing on a "never claim"
+            list. Unguarded, a large model asked to tailor for a Kubernetes, PyTorch and PhD posting
+            invented all three, plus metrics. Through the guard, the same model and posting produced only
+            traceable bullets and listed the eight demanded technologies as gaps.
+          </p>
+        </div>
+        <div>
+          <h3 class="h4">Failures that look like success</h3>
+          <p>
+            One reasoning model, left on its defaults, spent its whole budget thinking: a 2% parse rate.
+            Configured properly it reached 98%. With thinking on, it also echoed the prompt's own schema
+            back as if it were data. So the parser takes the last valid object, every field is type-checked,
+            and anything that fails becomes "unknown", never "no".
+          </p>
+        </div>
+      </div>
+      <p class="callout">
+        <strong>Nothing sends by itself.</strong> A person approves every application and every message.
+        The browser extension fills in the employer's form, and the candidate's own click on Submit is what sends it.
+      </p>
+    </section>
+
+    <section class="case-section" id="discipline">
+      <h2>Engineering discipline</h2>
+      <div class="stats">
+        <div><strong>2,400+</strong><span>Python tests, plus 45 for the extension</span></div>
+        <div><strong>89%</strong><span>line coverage, as measured in October 2026</span></div>
+        <div><strong>40</strong><span>written decision records</span></div>
+        <div><strong>16</strong><span>evaluation postings run in CI</span></div>
+      </div>
+      <ul class="plain-list">
+        <li><strong>CI on every push:</strong> tests on Python 3.11, 3.12 and 3.13, the extension tests, a Docker build, and two scans for secrets and personal data: one over the files, one over every commit ever made.</li>
+        <li><strong>Private by design:</strong> before the repo went public, its whole history was audited and rewritten twice to remove personal details. The scanner was tested on planted fake data before it was trusted.</li>
+        <li><strong>Built with an AI agent team, with a human in charge:</strong> using Claude Code agents, one drafts a plan, a review council with a red team argues it out, a builder agent works in its own isolated copy, and a reviewer checks the result. Nothing merges or ships without my approval.</li>
+      </ul>
+    </section>
+
+    <section class="case-section" id="results">
+      <h2>Results</h2>
+      <ul class="plain-list">
+        <li>Thousands of postings reduced to a shortlist I can actually read, with the disqualifying facts already pulled out.</li>
+        <li>Pay found for 81% of open postings, up from 56%, by reading the boards' structured pay fields as well as the text. No posting lost its pay figure.</li>
+        <li>A second country pack: Canada, with 22 measured employers, its own maps and pay in Canadian dollars.</li>
+        <li>A daily cap on model calls, checked before every call, so a bad run can't run up a bill.</li>
+      </ul>
+    </section>
+
+    <section class="case-section" id="next">
+      <h2>What's next</h2>
+      <ul class="plain-list">
+        <li>A US/Canada switch on the dashboard. It's built and in review.</li>
+        <li>Years of experience shown on every job card. The first build stopped short of my accuracy bar, so it waits until it clears it.</li>
+        <li>How long each posting has been up, shown on the match cards. This one is still a proposal.</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/MaxJ14251/jobsearch-assistant" target="_blank" rel="noopener">View the repo<span class="ext" aria-hidden="true"> ↗</span><span class="visually-hidden"> (opens in new tab)</span></a>
+        <a class="btn" href="../#contact">Get in touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2026 Max Jachelski · <a href="../">Home</a></footer>
+</body>
+</html>
