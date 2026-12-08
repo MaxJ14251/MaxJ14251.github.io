@@ -189,7 +189,7 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
     box-shadow: 0 24px 40px -12px rgba(0, 0, 0, .7);
   }
   .js .nav.open nav { display: flex; }
-  .js .nav nav a { min-height: 48px; font-size: 17px; color: var(--text); border-bottom: 1px solid var(--border); }
+  .js .nav nav a { min-height: 48px; font-size: 17px; color: var(--text); border-bottom: 1px solid var(--border); justify-content: flex-start; }
   .js .nav nav a:last-child { border-bottom: 0; }
   .js .nav .nav-cta { border: 0; border-radius: 0; padding: 0; }
 
