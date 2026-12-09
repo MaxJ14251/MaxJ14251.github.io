@@ -6,7 +6,8 @@
   <title>Agentic Job Search Assistant: case study — Max Jachelski</title>
   <meta name="description" content="How an open-source job-search assistant filters thousands of postings for free, lets a model read only the survivors, and blocks any claim the candidate's own profile can't back.">
   <link rel="canonical" href="https://maxj14251.github.io/projects/jobsearch-assistant.html">
-  <meta name="theme-color" content="#0b0d12">
+  <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
@@ -21,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://maxj14251.github.io/og-image.png">
 
-  <link rel="stylesheet" href="../styles.css?v=13">
+  <link rel="stylesheet" href="../styles.css?v=17">
   <script>document.documentElement.classList.add("js")</script>
   <script src="../site.js?v=3" defer></script>
 </head>
@@ -85,46 +86,46 @@
           <title id="flow-title">The pipeline, in six stages</title>
           <desc id="flow-desc">Discover postings from employer boards and public job APIs; filter and score them with free rules; let a model read only the survivors; review a shortlist; tailor documents with a fabrication guard; a person approves and presses Submit.</desc>
           <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8ff"/></marker>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="d-head"/></marker>
           </defs>
-          <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
+          <g text-anchor="middle">
             <g>
-              <rect x="10" y="20" width="300" height="110" rx="14" fill="#131722" stroke="#232a3a"/>
-              <text x="160" y="58" fill="#8ef0c6" font-size="15" letter-spacing="1.5">1 · DISCOVER</text>
-              <text x="160" y="86" fill="#e8ebf2" font-size="17">73 employer boards, RSS,</text>
-              <text x="160" y="108" fill="#e8ebf2" font-size="17">The Muse and USAJOBS</text>
+              <rect x="10" y="20" width="300" height="110" rx="3" class="d-box"/>
+              <text x="160" y="58" class="d-step" font-size="13">1 · DISCOVER</text>
+              <text x="160" y="86" class="d-text" font-size="18">73 employer boards, RSS,</text>
+              <text x="160" y="108" class="d-text" font-size="18">The Muse and USAJOBS</text>
             </g>
             <g>
-              <rect x="350" y="20" width="300" height="110" rx="14" fill="#131722" stroke="#232a3a"/>
-              <text x="500" y="58" fill="#8ef0c6" font-size="15" letter-spacing="1.5">2 · FILTER AND SCORE</text>
-              <text x="500" y="86" fill="#e8ebf2" font-size="17">Free, explained rules:</text>
-              <text x="500" y="108" fill="#e8ebf2" font-size="17">~6,900 listings to ~500</text>
+              <rect x="350" y="20" width="300" height="110" rx="3" class="d-box"/>
+              <text x="500" y="58" class="d-step" font-size="13">2 · FILTER AND SCORE</text>
+              <text x="500" y="86" class="d-text" font-size="18">Free, explained rules:</text>
+              <text x="500" y="108" class="d-text" font-size="18">~6,900 listings to ~500</text>
             </g>
             <g>
-              <rect x="690" y="20" width="300" height="110" rx="14" fill="#131722" stroke="#2f4670"/>
-              <text x="840" y="58" fill="#6ea8ff" font-size="15" letter-spacing="1.5">3 · MODEL READS</text>
-              <text x="840" y="86" fill="#e8ebf2" font-size="17">Degree, clearance, real stack,</text>
-              <text x="840" y="108" fill="#e8ebf2" font-size="17">survivors only</text>
+              <rect x="690" y="20" width="300" height="110" rx="3" class="d-box llm"/>
+              <text x="840" y="58" class="d-step llm" font-size="13">3 · MODEL READS</text>
+              <text x="840" y="86" class="d-text" font-size="18">Degree, clearance, real stack,</text>
+              <text x="840" y="108" class="d-text" font-size="18">survivors only</text>
             </g>
             <g>
-              <rect x="690" y="170" width="300" height="110" rx="14" fill="#131722" stroke="#232a3a"/>
-              <text x="840" y="208" fill="#8ef0c6" font-size="15" letter-spacing="1.5">4 · REVIEW</text>
-              <text x="840" y="236" fill="#e8ebf2" font-size="17">Shortlist with a reason</text>
-              <text x="840" y="258" fill="#e8ebf2" font-size="17">for every point</text>
+              <rect x="690" y="170" width="300" height="110" rx="3" class="d-box"/>
+              <text x="840" y="208" class="d-step" font-size="13">4 · REVIEW</text>
+              <text x="840" y="236" class="d-text" font-size="18">Shortlist with a reason</text>
+              <text x="840" y="258" class="d-text" font-size="18">for every point</text>
             </g>
             <g>
-              <rect x="350" y="170" width="300" height="110" rx="14" fill="#131722" stroke="#2f4670"/>
-              <text x="500" y="208" fill="#6ea8ff" font-size="15" letter-spacing="1.5">5 · TAILOR</text>
-              <text x="500" y="236" fill="#e8ebf2" font-size="17">Resume and cover letter,</text>
-              <text x="500" y="258" fill="#e8ebf2" font-size="17">checked by a fabrication guard</text>
+              <rect x="350" y="170" width="300" height="110" rx="3" class="d-box llm"/>
+              <text x="500" y="208" class="d-step llm" font-size="13">5 · TAILOR</text>
+              <text x="500" y="236" class="d-text" font-size="18">Resume and cover letter,</text>
+              <text x="500" y="258" class="d-text" font-size="18">checked by a fabrication guard</text>
             </g>
             <g>
-              <rect x="10" y="170" width="300" height="110" rx="14" fill="#16241f" stroke="#2f6b55"/>
-              <text x="160" y="208" fill="#8ef0c6" font-size="15" letter-spacing="1.5">6 · A PERSON DECIDES</text>
-              <text x="160" y="236" fill="#e8ebf2" font-size="17">Approve; the extension fills</text>
-              <text x="160" y="258" fill="#e8ebf2" font-size="17">the form, you press Submit</text>
+              <rect x="10" y="170" width="300" height="110" rx="3" class="d-box human"/>
+              <text x="160" y="208" class="d-step" font-size="13">6 · A PERSON DECIDES</text>
+              <text x="160" y="236" class="d-text" font-size="18">Approve; the extension fills</text>
+              <text x="160" y="258" class="d-text" font-size="18">the form, you press Submit</text>
             </g>
-            <g stroke="#6ea8ff" stroke-width="2.5" fill="none" marker-end="url(#arr)">
+            <g class="d-arrow" marker-end="url(#arr)">
               <path d="M312 75H346"/><path d="M652 75H686"/>
               <path d="M840 132V166"/>
               <path d="M688 225H654"/><path d="M348 225H314"/>
@@ -135,33 +136,33 @@
           <title id="flow-title-n">The pipeline, in six stages</title>
           <desc id="flow-desc-n">Discover postings from employer boards and public job APIs; filter and score them with free rules; let a model read only the survivors; review a shortlist; tailor documents with a fabrication guard; a person approves and presses Submit.</desc>
           <defs>
-            <marker id="arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8ff"/></marker>
+            <marker id="arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="d-head"/></marker>
           </defs>
-          <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
-            <g><rect x="10" y="5" width="320" height="90" rx="14" fill="#131722" stroke="#232a3a"/>
-              <text x="170" y="37" fill="#8ef0c6" font-size="15" letter-spacing="1.5">1 · DISCOVER</text>
-              <text x="170" y="64" fill="#e8ebf2" font-size="17">73 employer boards and APIs</text></g>
-            <g><rect x="10" y="125" width="320" height="90" rx="14" fill="#131722" stroke="#232a3a"/>
-              <text x="170" y="157" fill="#8ef0c6" font-size="15" letter-spacing="1.5">2 · FILTER AND SCORE</text>
-              <text x="170" y="184" fill="#e8ebf2" font-size="17">Free rules: ~6,900 to ~500</text></g>
-            <g><rect x="10" y="245" width="320" height="90" rx="14" fill="#131722" stroke="#2f4670"/>
-              <text x="170" y="277" fill="#6ea8ff" font-size="15" letter-spacing="1.5">3 · MODEL READS</text>
-              <text x="170" y="304" fill="#e8ebf2" font-size="17">Survivors only</text></g>
-            <g><rect x="10" y="365" width="320" height="90" rx="14" fill="#131722" stroke="#232a3a"/>
-              <text x="170" y="397" fill="#8ef0c6" font-size="15" letter-spacing="1.5">4 · REVIEW</text>
-              <text x="170" y="424" fill="#e8ebf2" font-size="17">A reason for every point</text></g>
-            <g><rect x="10" y="485" width="320" height="90" rx="14" fill="#131722" stroke="#2f4670"/>
-              <text x="170" y="517" fill="#6ea8ff" font-size="15" letter-spacing="1.5">5 · TAILOR</text>
-              <text x="170" y="544" fill="#e8ebf2" font-size="17">Fabrication guard checks it</text></g>
-            <g><rect x="10" y="605" width="320" height="90" rx="14" fill="#16241f" stroke="#2f6b55"/>
-              <text x="170" y="637" fill="#8ef0c6" font-size="15" letter-spacing="1.5">6 · A PERSON DECIDES</text>
-              <text x="170" y="664" fill="#e8ebf2" font-size="17">You press Submit</text></g>
-            <g stroke="#6ea8ff" stroke-width="2.5" fill="none" marker-end="url(#arr-n)">
+          <g text-anchor="middle">
+            <g><rect x="10" y="5" width="320" height="90" rx="3" class="d-box"/>
+              <text x="170" y="37" class="d-step" font-size="13">1 · DISCOVER</text>
+              <text x="170" y="64" class="d-text" font-size="18">73 employer boards and APIs</text></g>
+            <g><rect x="10" y="125" width="320" height="90" rx="3" class="d-box"/>
+              <text x="170" y="157" class="d-step" font-size="13">2 · FILTER AND SCORE</text>
+              <text x="170" y="184" class="d-text" font-size="18">Free rules: ~6,900 to ~500</text></g>
+            <g><rect x="10" y="245" width="320" height="90" rx="3" class="d-box llm"/>
+              <text x="170" y="277" class="d-step llm" font-size="13">3 · MODEL READS</text>
+              <text x="170" y="304" class="d-text" font-size="18">Survivors only</text></g>
+            <g><rect x="10" y="365" width="320" height="90" rx="3" class="d-box"/>
+              <text x="170" y="397" class="d-step" font-size="13">4 · REVIEW</text>
+              <text x="170" y="424" class="d-text" font-size="18">A reason for every point</text></g>
+            <g><rect x="10" y="485" width="320" height="90" rx="3" class="d-box llm"/>
+              <text x="170" y="517" class="d-step llm" font-size="13">5 · TAILOR</text>
+              <text x="170" y="544" class="d-text" font-size="18">Fabrication guard checks it</text></g>
+            <g><rect x="10" y="605" width="320" height="90" rx="3" class="d-box human"/>
+              <text x="170" y="637" class="d-step" font-size="13">6 · A PERSON DECIDES</text>
+              <text x="170" y="664" class="d-text" font-size="18">You press Submit</text></g>
+            <g class="d-arrow" marker-end="url(#arr-n)">
               <path d="M170 97V121"/><path d="M170 217V241"/><path d="M170 337V361"/><path d="M170 457V481"/><path d="M170 577V601"/>
             </g>
           </g>
         </svg>
-        <figcaption>Blue stages call a language model. Every other stage is free, deterministic code.</figcaption>
+        <figcaption>Stages outlined in red call a language model. Every other stage is free, deterministic code.</figcaption>
       </figure>
 
       <div class="stage-notes">
@@ -248,6 +249,6 @@
     </section>
   </main>
 
-  <footer class="footer">© 2026 Max Jachelski · <a href="../">Home</a></footer>
+  <footer class="footer"><span>© 2026 Max Jachelski</span><a href="../">Back to the home page</a></footer>
 </body>
 </html>

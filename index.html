@@ -6,7 +6,8 @@
   <title>Max Jachelski — AI Solutions & LLM Automation</title>
   <meta name="description" content="Max Jachelski builds LLM automation in Python with Claude and Gemini, and has spent years explaining technical systems to the customers who buy them.">
   <link rel="canonical" href="https://maxj14251.github.io/">
-  <meta name="theme-color" content="#0b0d12">
+  <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151311" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
@@ -40,7 +41,7 @@
     "address": { "@type": "PostalAddress", "addressLocality": "Santa Monica", "addressRegion": "CA", "addressCountry": "US" }
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=17">
   <script>document.documentElement.classList.add("js")</script>
   <script src="site.js?v=3" defer></script>
 </head>
@@ -62,12 +63,13 @@
   <main id="main" tabindex="-1">
     <section class="hero" id="top">
       <p class="eyebrow">Solutions · Forward-deployed · Technical account roles</p>
-      <h1>I build LLM automation, and I can explain it to the people who buy it.</h1>
+      <h1>I build LLM automation, and I can <span class="mark">explain it<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 8.5C38 4 79 3.2 118 5.1s58 3.4 80-1.4"/></svg></span> to the people who buy&nbsp;it.</h1>
       <p class="lede">
         Installer turned sales rep turned builder. I spent three years installing and selling
         fire alarm and security systems. Now I build agentic pipelines in Python with Claude and Gemini,
         and ship them with real engineering discipline.
       </p>
+      <p class="hero-meta"><span>Santa Monica, CA</span><span>Open to remote</span><span>Python · Claude · Gemini</span></p>
       <p class="print-only">maxj14251.github.io · maxjachelski@gmail.com · github.com/MaxJ14251 · linkedin.com/in/max-jachelski</p>
       <div class="cta-row">
         <a class="btn primary" href="#work">See my work</a>
@@ -77,7 +79,7 @@
     </section>
 
     <section id="work" class="section">
-      <h2 class="section-title">Selected work</h2>
+      <h2 class="section-title"><span class="num" aria-hidden="true">01</span>Selected work</h2>
 
       <article class="project featured">
         <div class="project-head">
@@ -149,43 +151,43 @@
         <figure class="nc-flow">
           <svg class="flow-wide" viewBox="0 0 880 120" role="img" aria-labelledby="nc-title">
             <title id="nc-title">How NerdClip works: a long video goes in, Claude and Gemini find the highlights, NerdClip cuts and captions them, and short clips come out ready to post.</title>
-            <defs><marker id="nc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8ff"/></marker></defs>
-            <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
-              <rect x="4" y="14" width="190" height="92" rx="12" fill="#0b0d12" stroke="#232a3a"/>
-              <text x="99" y="50" fill="#8ef0c6" font-size="14" letter-spacing="1.2">1 · UPLOAD</text>
-              <text x="99" y="78" fill="#e8ebf2" font-size="16">Stream, podcast, game</text>
-              <rect x="232" y="14" width="190" height="92" rx="12" fill="#0b0d12" stroke="#2f4670"/>
-              <text x="327" y="50" fill="#6ea8ff" font-size="14" letter-spacing="1.2">2 · FIND</text>
-              <text x="327" y="78" fill="#e8ebf2" font-size="16">Claude + Gemini pick</text>
-              <text x="327" y="97" fill="#e8ebf2" font-size="16">the highlights</text>
-              <rect x="460" y="14" width="190" height="92" rx="12" fill="#0b0d12" stroke="#232a3a"/>
-              <text x="555" y="50" fill="#8ef0c6" font-size="14" letter-spacing="1.2">3 · CUT</text>
-              <text x="555" y="78" fill="#e8ebf2" font-size="16">Trimmed and captioned</text>
-              <rect x="688" y="14" width="188" height="92" rx="12" fill="#16241f" stroke="#2f6b55"/>
-              <text x="782" y="50" fill="#8ef0c6" font-size="14" letter-spacing="1.2">4 · POST</text>
-              <text x="782" y="78" fill="#e8ebf2" font-size="16">Short-form clips</text>
-              <g stroke="#6ea8ff" stroke-width="2.5" fill="none" marker-end="url(#nc-arr)">
+            <defs><marker id="nc-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+            <g text-anchor="middle">
+              <rect x="4" y="14" width="190" height="92" rx="3" class="d-box"/>
+              <text x="99" y="50" class="d-step" font-size="12">1 · UPLOAD</text>
+              <text x="99" y="78" class="d-text" font-size="17">Stream, podcast, game</text>
+              <rect x="232" y="14" width="190" height="92" rx="3" class="d-box llm"/>
+              <text x="327" y="50" class="d-step llm" font-size="12">2 · FIND</text>
+              <text x="327" y="78" class="d-text" font-size="17">Claude + Gemini pick</text>
+              <text x="327" y="97" class="d-text" font-size="17">the highlights</text>
+              <rect x="460" y="14" width="190" height="92" rx="3" class="d-box"/>
+              <text x="555" y="50" class="d-step" font-size="12">3 · CUT</text>
+              <text x="555" y="78" class="d-text" font-size="17">Trimmed and captioned</text>
+              <rect x="688" y="14" width="188" height="92" rx="3" class="d-box human"/>
+              <text x="782" y="50" class="d-step" font-size="12">4 · POST</text>
+              <text x="782" y="78" class="d-text" font-size="17">Short-form clips</text>
+              <g class="d-arrow" marker-end="url(#nc-arr)">
                 <path d="M196 60H228"/><path d="M424 60H456"/><path d="M652 60H684"/>
               </g>
             </g>
           </svg>
           <svg class="flow-narrow" viewBox="0 0 300 430" role="img" aria-labelledby="nc-title-n">
             <title id="nc-title-n">How NerdClip works: a long video goes in, Claude and Gemini find the highlights, NerdClip cuts and captions them, and short clips come out ready to post.</title>
-            <defs><marker id="nc-arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6ea8ff"/></marker></defs>
-            <g font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">
-              <rect x="4" y="4" width="292" height="80" rx="12" fill="#0b0d12" stroke="#232a3a"/>
-              <text x="150" y="36" fill="#8ef0c6" font-size="14" letter-spacing="1.2">1 · UPLOAD</text>
-              <text x="150" y="62" fill="#e8ebf2" font-size="17">Stream, podcast, game</text>
-              <rect x="4" y="118" width="292" height="80" rx="12" fill="#0b0d12" stroke="#2f4670"/>
-              <text x="150" y="150" fill="#6ea8ff" font-size="14" letter-spacing="1.2">2 · FIND</text>
-              <text x="150" y="176" fill="#e8ebf2" font-size="17">Claude + Gemini pick highlights</text>
-              <rect x="4" y="232" width="292" height="80" rx="12" fill="#0b0d12" stroke="#232a3a"/>
-              <text x="150" y="264" fill="#8ef0c6" font-size="14" letter-spacing="1.2">3 · CUT</text>
-              <text x="150" y="290" fill="#e8ebf2" font-size="17">Trimmed and captioned</text>
-              <rect x="4" y="346" width="292" height="80" rx="12" fill="#16241f" stroke="#2f6b55"/>
-              <text x="150" y="378" fill="#8ef0c6" font-size="14" letter-spacing="1.2">4 · POST</text>
-              <text x="150" y="404" fill="#e8ebf2" font-size="17">Short-form clips</text>
-              <g stroke="#6ea8ff" stroke-width="2.5" fill="none" marker-end="url(#nc-arr-n)">
+            <defs><marker id="nc-arr-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="d-head"/></marker></defs>
+            <g text-anchor="middle">
+              <rect x="4" y="4" width="292" height="80" rx="3" class="d-box"/>
+              <text x="150" y="36" class="d-step" font-size="12">1 · UPLOAD</text>
+              <text x="150" y="62" class="d-text" font-size="18">Stream, podcast, game</text>
+              <rect x="4" y="118" width="292" height="80" rx="3" class="d-box llm"/>
+              <text x="150" y="150" class="d-step llm" font-size="12">2 · FIND</text>
+              <text x="150" y="176" class="d-text" font-size="18">Claude + Gemini pick highlights</text>
+              <rect x="4" y="232" width="292" height="80" rx="3" class="d-box"/>
+              <text x="150" y="264" class="d-step" font-size="12">3 · CUT</text>
+              <text x="150" y="290" class="d-text" font-size="18">Trimmed and captioned</text>
+              <rect x="4" y="346" width="292" height="80" rx="3" class="d-box human"/>
+              <text x="150" y="378" class="d-step" font-size="12">4 · POST</text>
+              <text x="150" y="404" class="d-text" font-size="18">Short-form clips</text>
+              <g class="d-arrow" marker-end="url(#nc-arr-n)">
                 <path d="M150 86V114"/><path d="M150 200V228"/><path d="M150 314V342"/>
               </g>
             </g>
@@ -197,7 +199,7 @@
     </section>
 
     <section id="about" class="section split">
-      <h2 class="section-title">Why I'm different</h2>
+      <h2 class="section-title"><span class="num" aria-hidden="true">02</span>Why I'm different</h2>
       <div class="about-grid">
         <div class="card">
           <h3>I've been on the customer's side of the table</h3>
@@ -224,7 +226,7 @@
     </section>
 
     <section id="experience" class="section">
-      <h2 class="section-title">Experience</h2>
+      <h2 class="section-title"><span class="num" aria-hidden="true">03</span>Experience</h2>
       <ol class="timeline">
         <li>
           <span class="when">Nov 2023 – Present</span>
@@ -288,7 +290,7 @@
     </section>
 
     <section id="contact" class="section contact">
-      <h2>Let's talk.</h2>
+      <h2>Let's talk<span class="dot">.</span></h2>
       <p>I'm looking for solutions engineering, forward-deployed, and technical account roles. I'm based in Santa Monica, CA and open to remote work.</p>
       <div class="cta-row center">
         <a class="btn primary" href="mailto:maxjachelski@gmail.com">maxjachelski@gmail.com</a>
@@ -298,6 +300,6 @@
     </section>
   </main>
 
-  <footer class="footer">© 2026 Max Jachelski</footer>
+  <footer class="footer"><span>© 2026 Max Jachelski</span><span>Hand-built in Santa Monica · No frameworks, no trackers</span></footer>
 </body>
 </html>
